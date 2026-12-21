@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-etat="a-venir">
+<html lang="fr" data-etat="apercu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,7 +39,7 @@ p { max-width: 36em; text-wrap: pretty; }
 .evitement { position: absolute; left: -999px; }
 .evitement:focus { left: 16px; top: 16px; z-index: 9; background: var(--fond); padding: 10px 16px; }
 
-[data-etat="a-venir"] .si-disponible, [data-etat="disponible"] .si-a-venir { display: none; }
+html:not([data-etat="a-venir"]) .si-a-venir, [data-etat="a-venir"] .si-disponible, html:not([data-etat="apercu"]) .si-apercu { display: none; }
 
 .barre { display: flex; align-items: center; gap: 28px; padding-block: 24px; }
 .barre b { display: flex; align-items: center; gap: 12px; margin-right: auto; font-weight: 700; }
@@ -100,13 +100,19 @@ section h2 + p { margin-top: 18px; }
 .telecharger dt { font-weight: 650; }
 .telecharger dd { margin: 0; color: var(--douce); }
 
+.ouverture { padding-top: 0; }
+.ouverture ol { list-style: none; padding: 0; margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 48px; counter-reset: etape; }
+.ouverture li { counter-increment: etape; border-top: 1px solid var(--trait); padding-top: 14px; }
+.ouverture h3::before { content: counter(etape) ". "; }
+.ouverture li p { margin-top: 4px; color: var(--douce); }
+
 footer { border-top: 1px solid var(--trait); padding-block: 30px 44px; font-size: 1rem; }
 footer .cadre { display: flex; flex-wrap: wrap; gap: 10px 28px; }
 footer .cadre > :first-child { margin-right: auto; }
 
 @media (max-width: 800px) {
   .barre { gap: 18px; } .barre .second { display: none; }
-  .promesse, .etiquette, .entretien, .traces .cadre, .telecharger { grid-template-columns: minmax(0, 1fr); }
+  .promesse, .etiquette, .entretien, .traces .cadre, .telecharger, .ouverture ol { grid-template-columns: minmax(0, 1fr); }
   .boite { margin-inline: calc(var(--marge) * -.5); padding: 18px; border-radius: 26px; }
   .boite::before { inset: 6px; border-radius: 20px; }
   .cases { flex-direction: column; height: 620px; gap: 6px; }
@@ -145,11 +151,11 @@ footer .cadre > :first-child { margin-right: auto; }
 <main id="contenu">
   <div class="cadre">
     <div class="promesse">
-      <h1>Voyez ce qui remplit votre Mac.<br>Faites de la place.<br>Y compris sur vos disques amovilbes</h1>
+      <h1>Voyez ce qui remplit votre Mac.<br>Faites de la place.</h1>
       <div>
         <p>Une app gratuite pour explorer votre stockage, retrouver vos fichiers et nettoyer sans mauvaise surprise.</p>
         <div class="si-a-venir"><a class="bouton" href="#telecharger">Voir où en est l’app</a><small>En développement, pour macOS 26 et suivants</small></div>
-        <div class="si-disponible"><a class="bouton" href="https://github.com/skidtek/never-too-fill/releases/latest/download/Never-Too-Fill.dmg">Télécharger pour Mac</a><small>Version <span class="version">0.0.0</span>, pour macOS 26 et suivants</small></div>
+        <div class="si-disponible"><a class="bouton" href="https://github.com/skidtek/never-too-fill/releases/latest/download/Never-Too-Fill.dmg">Télécharger pour Mac</a><small>Version <span class="version">0.9.0</span>, pour macOS 26 et suivants</small></div>
       </div>
     </div>
 
@@ -207,7 +213,7 @@ footer .cadre > :first-child { margin-right: auto; }
 
   <section class="traces"><div class="cadre">
     <div>
-      <h2>Une app mise à la corbeille laisse des morceaux derrière elle</h2>
+      <h2>Une app mise à la corbeille laisse des affaires derrière elle</h2>
       <p>Never Too Fill cherchera tout ce qui s’y rattache, vous présentera la liste, puis retirera ce que vous aurez confirmé. Vos données personnelles seront toujours traitées à part.</p>
     </div>
     <ul>
@@ -236,13 +242,22 @@ footer .cadre > :first-child { margin-right: auto; }
       <h2>Installez Never Too Fill</h2>
       <p>Ouvrez l’image disque, puis glissez l’app dans le dossier Applications.</p>
       <a class="bouton" href="https://github.com/skidtek/never-too-fill/releases/latest/download/Never-Too-Fill.dmg">Télécharger pour Mac</a>
-      <small>Version <span class="version">0.0.0</span>. <a href="https://github.com/skidtek/never-too-fill/releases">Toutes les versions et leurs empreintes</a></small>
+      <small>Version <span class="version">0.9.0</span>. <a href="https://github.com/skidtek/never-too-fill/releases">Toutes les versions et leurs empreintes</a></small>
     </div>
     <dl>
       <div><dt>Prix</dt><dd>Gratuit, sans abonnement, sans publicité et sans fonction bridée.</dd></div>
       <div><dt>Système</dt><dd>macOS 26 Tahoe ou plus récent.</dd></div>
       <div><dt>Connexion</dt><dd>Inutile pour analyser, ranger et nettoyer.</dd></div>
     </dl>
+  </section>
+  <section class="ouverture si-apercu" id="ouverture">
+    <h2>La première ouverture</h2>
+    <p>Cette version d’aperçu est signée par SKStudio, mais pas encore vérifiée par Apple. macOS la bloque donc une fois.</p>
+    <ol>
+      <li><h3>Ouvrez l’app</h3><p>macOS refuse : cliquez sur Terminé.</p></li>
+      <li><h3>Allez dans Réglages Système</h3><p>Dans Confidentialité et sécurité, descendez jusqu’au message qui nomme Never Too Fill.</p></li>
+      <li><h3>Cliquez sur Ouvrir quand même</h3><p>Seulement si vous avez téléchargé l’app depuis cette page. Ensuite, elle s’ouvre normalement.</p></li>
+    </ol>
   </section></div>
 </main>
 
