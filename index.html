@@ -107,7 +107,8 @@ small { font-size: .95rem; color: var(--douce); }
 .objet:hover .puce, .objet:focus-visible .puce, .objet[aria-pressed="true"] .puce { opacity: 1; scale: 1; }
 .lampe { border: 0; padding: 0; background: none; cursor: pointer; }
 .lampe:focus-visible { outline-offset: 0; border-radius: 12px; }
-.ampoule { position: absolute; left: 2.6%; top: 28.5%; width: 76.9%; height: 6.5%; border-radius: 50%; rotate: 10.5deg; background: radial-gradient(closest-side, #fff6dc, #ffd58a 60%, #f2a04ad9); opacity: var(--allume); transition: opacity .4s; }
+/* La lumière est peinte dans l’image allumée, superposée à la lampe éteinte */
+.lampe .allumee { position: absolute; inset: 0; opacity: var(--allume); transition: opacity .4s; }
 .faisceau { position: absolute; inset: 0; filter: blur(calc(var(--u) * 16)); mix-blend-mode: plus-lighter; opacity: calc(var(--allume) * .85); pointer-events: none; transition: opacity .5s; }
 .faisceau div { position: absolute; inset: 0; background: linear-gradient(200deg, #ffe2b04d 25%, #ffc27a00 80%);
   clip-path: polygon(calc(var(--u) * 555) calc(var(--u) * 128), calc(var(--u) * 693) calc(var(--u) * 152), calc(var(--u) * 560) calc(var(--u) * 360), calc(var(--u) * 250) calc(var(--u) * 360)); }
@@ -172,7 +173,7 @@ footer .cadre > :first-child { margin-right: auto; }
 @media (min-width: 861px) and (max-width: 1100px) { .fonctions dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  body, .objet img, .puce, .halo, .sol, .ampoule, .faisceau, .traces { transition: none; }
+  body, .objet img, .puce, .halo, .sol, .lampe .allumee, .faisceau, .traces { transition: none; }
   .objet:hover img, .objet:focus-visible img, .objet[aria-pressed="true"] img { transform: none; }
 }
 </style>
@@ -215,7 +216,7 @@ footer .cadre > :first-child { margin-right: auto; }
             <div class="case" style="--bord:293"><button class="objet" style="--x:219;--y:217;--w:86;--h:88" aria-pressed="false" aria-label="Vidéos" data-nom="Vidéos" data-texte="Vos films et séquences, du MOV au MKV, avec leur durée. Souvent les fichiers les plus lourds. Les bibliothèques Photos et iMovie restent intactes."><img src="scene/icone-video.png" alt=""><span class="puce">Vidéos</span></button></div>
             <div class="case" style="--bord:293"><button class="objet" style="--x:363;--y:224;--w:84;--h:81" aria-pressed="false" aria-label="Téléchargements" data-nom="Téléchargements" data-texte="Installateurs déjà utilisés, archives déjà ouvertes, fichiers oubliés depuis des mois, rangés par type : c’est souvent ici que le ménage commence."><img src="scene/icone-telechargement.png" alt=""><span class="puce">Téléchargements</span></button></div>
           </div>
-          <button class="lampe" style="--x:548;--y:40;--w:188.3;--h:290" aria-label="Lampe"><img src="scene/lampe-grande-eteinte.png" alt=""><span class="ampoule"></span></button>
+          <button class="lampe" style="--x:548;--y:40;--w:188.3;--h:290" aria-label="Lampe"><img src="scene/lampe-eteinte.png" alt=""><img class="allumee" src="scene/lampe-allumee.png" alt=""></button>
           <div class="faisceau" aria-hidden="true"><div></div></div>
         </div>
       </div>
